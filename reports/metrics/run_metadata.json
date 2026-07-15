@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-07-15T01:11:36.845306+00:00",
+  "configHash": "52bb103ae4994ad9",
+  "smoke": false,
+  "pythonVersion": "3.12.6 (main, Sep  9 2024, 22:11:19) [Clang 18.1.8 ]",
+  "platform": "Linux-6.5.6-76060506-generic-x86_64-with-glibc2.35",
+  "packageVersions": {
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.0",
+    "matplotlib": "3.11.0",
+    "pyyaml": "6.0.3",
+    "pytest": "9.1.1",
+    "ruff": "0.15.21",
+    "mypy": "2.3.0",
+    "bandit": "1.9.4"
+  },
+  "archiveMd5": "5f7d1de60b170fc8027bb7898e2efca1",
+  "archiveUrl": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip",
+  "datasetVersion": "BEIR SciFact archive 2021-04-20",
+  "gitCommit": null,
+  "runId": "d1405b618d10",
+  "schemaVersion": "1.0",
+  "startedAt": "2026-07-15T01:10:43.074660+00:00",
+  "finishedAt": "2026-07-15T01:11:36.828528+00:00",
+  "status": "completed",
+  "mode": "full",
+  "randomSeeds": [
+    42,
+    43,
+    44
+  ],
+  "configFiles": [
+    "configs/base.yaml"
+  ],
+  "peakMemoryBytes": 90889248.0,
+  "wallClockSeconds": 53.75
+}

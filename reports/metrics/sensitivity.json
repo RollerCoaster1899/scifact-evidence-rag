@@ -1,0 +1,56 @@
+{
+  "dimensionTable": [
+    {
+      "dimension": 64,
+      "seed": 42,
+      "nDCG@10": 0.20745,
+      "Recall@10": 0.325,
+      "indexSeconds": 3.688,
+      "meanQueryLatencyMs": 6.11
+    },
+    {
+      "dimension": 128,
+      "seed": 42,
+      "nDCG@10": 0.25795,
+      "Recall@10": 0.38606,
+      "indexSeconds": 3.332,
+      "meanQueryLatencyMs": 7.58
+    },
+    {
+      "dimension": 256,
+      "seed": 42,
+      "nDCG@10": 0.32171,
+      "Recall@10": 0.46211,
+      "indexSeconds": 4.287,
+      "meanQueryLatencyMs": 10.77
+    },
+    {
+      "dimension": 128,
+      "seed": 43,
+      "nDCG@10": 0.25824,
+      "Recall@10": 0.39772,
+      "indexSeconds": 3.316,
+      "meanQueryLatencyMs": 7.0
+    },
+    {
+      "dimension": 128,
+      "seed": 44,
+      "nDCG@10": 0.2544,
+      "Recall@10": 0.38222,
+      "indexSeconds": 2.967,
+      "meanQueryLatencyMs": 8.38
+    }
+  ],
+  "seedStability": {
+    "dimension": 128,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "nDCG_mean": 0.25686,
+    "nDCG_std": 0.00214,
+    "Recall_mean": 0.38867,
+    "Recall_std": 0.00807
+  }
+}

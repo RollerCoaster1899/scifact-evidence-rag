@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scifact-evidence-rag"
+version = "0.1.0"
+description = "CPU-only benchmark of the evidence retrieval layer for scientific RAG using BEIR SciFact"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.25,<2.0",
+    "scipy>=1.11",
+    "scikit-learn>=1.5,<2.0",
+    "matplotlib>=3.7",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.1",
+    "mypy>=1.8",
+    "bandit>=1.7",
+    "pip-audit>=2.7",
+    "pre-commit>=3.7",
+    "pytest-cov>=4.1",
+]
+test = [
+    "pytest>=7.4",
+]
+
+[project.scripts]
+scifact-rag = "scifact_rag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["scifact_rag*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+filterwarnings = ["ignore::DeprecationWarning"]
+markers = ["slow: Marks tests that need the full archive download (skipped by default)"]
+addopts = "--tb=short"
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+check_untyped_defs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+warn_return_any = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+warn_redundant_casts = true
+no_implicit_optional = true
+
+[[tool.mypy.overrides]]
+module = ["scifact_rag.*"]
+check_untyped_defs = true
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+omit = ["*/tests/*", "*.venv/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

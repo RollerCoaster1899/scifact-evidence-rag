@@ -1,0 +1,10 @@
+# Smoke configuration inherits base.yaml and overrides only reduced-run settings.
+
+evaluation:
+  bootstrapReps: 100
+  sensitivity:
+    enabled: false
+
+smoke:
+  corpusSize: 50
+  queryCount: 10

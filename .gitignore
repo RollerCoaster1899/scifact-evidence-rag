@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Environments
+venv/
+.venv/
+env/
+.env
+
+# Data - do not commit downloaded archives or processed data
+data/raw/*
+data/interim/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+
+# Reports - lightweight full-run evidence is tracked.
+!reports/metrics/.gitkeep
+!reports/tables/.gitkeep
+!reports/figures/.gitkeep
+# Derived corpus content and smoke outputs remain local.
+reports/metrics/context_bundles.jsonl
+reports/smoke/
+
+# Stale duplicates from root reports/ (if any remain from old runs)
+/reports/metrics.json
+/reports/results.csv
+/reports/ndcg_comparison.png
+/reports/latency_comparison.png
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+**/.env
+**/credentials*
+
+# Large files
+*.zip
+*.tar.gz
+*.parquet
+*.bin
+
+# Cache
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.benchmarks/
+.coverage

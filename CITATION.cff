@@ -1,0 +1,61 @@
+cff-version: 1.2.0
+message: "Please cite this software and the underlying datasets if you use it in your work."
+title: "SciFact Evidence RAG Benchmark"
+version: 0.1.0
+date-released: 2026-07-14
+authors:
+  - name: "SciFact Evidence RAG contributors"
+license: MIT
+references:
+  - type: article
+    title: "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models"
+    authors:
+      - family-names: Thakur
+        given-names: Nandan
+      - family-names: Reimers
+        given-names: Nils
+      - family-names: Ruckle
+        given-names: Andreas
+      - family-names: Srivastava
+        given-names: Abhishek
+      - family-names: Gurevych
+        given-names: Iryna
+    journal: "NeurIPS 2021 Datasets and Benchmarks Track"
+    year: 2021
+    url: "https://arxiv.org/abs/2104.08663"
+  - type: article
+    title: "Fact or Fiction: Verifying Scientific Claims"
+    authors:
+      - family-names: Wadden
+        given-names: David
+      - family-names: Lin
+        given-names: Shan
+      - family-names: Lo
+        given-names: Kyle
+      - family-names: Wang
+        given-names: Lucy Lu
+      - family-names: van Zuylen
+        given-names: Madeleine
+      - family-names: Cohan
+        given-names: Arman
+      - family-names: Hajishirzi
+        given-names: Hannaneh
+    journal: "EMNLP 2020"
+    year: 2020
+    url: "https://aclanthology.org/2020.emnlp-main.609/"
+  - type: article
+    title: "S2ORC: The Semantic Scholar Open Research Corpus"
+    authors:
+      - family-names: Lo
+        given-names: Kyle
+      - family-names: Wang
+        given-names: Lucy Lu
+      - family-names: Neumann
+        given-names: Mark
+      - family-names: Kinney
+        given-names: Rodney
+      - family-names: Weld
+        given-names: Dan
+    journal: "ACL 2020"
+    year: 2020
+    url: "https://aclanthology.org/2020.acl-main.447/"

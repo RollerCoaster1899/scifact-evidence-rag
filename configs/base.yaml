@@ -1,0 +1,46 @@
+# Base configuration for scifact-evidence-rag
+# All paths are relative to the project root.
+
+data:
+  archiveUrl: "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip"
+  archiveMd5: "5f7d1de60b170fc8027bb7898e2efca1"
+  datasetVersion: "BEIR SciFact archive 2021-04-20"
+  rawDir: "data/raw"
+  interimDir: "data/interim"
+
+retrieval:
+  topK: 10
+  bm25:
+    k1: 1.5
+    b: 0.75
+  lsa:
+    dim: 128
+    randomState: 42
+  rrf:
+    k: 60
+
+evaluation:
+  testSplit: "test"
+  metrics:
+    - nDCG@10
+    - recall@5
+    - recall@10
+    - precision@5
+    - precision@10
+    - MRR@10
+    - MAP@10
+    - hitRate@5
+    - contextEvidenceCoverage@5
+    - citationPrecision@5
+    - contextCharacters
+    - retrievalLatencyMs
+  bootstrapReps: 1000
+  bootstrapSeed: 42
+  sensitivity:
+    enabled: true
+    lsaDimensions: [64, 128, 256]
+    lsaSeeds: [42, 43, 44]
+
+smoke:
+  corpusSize: 50
+  queryCount: 10

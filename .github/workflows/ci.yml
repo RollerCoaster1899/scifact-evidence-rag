@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies with dev extras
+        run: uv sync --extra dev
+
+      - name: Lint
+        run: uv run ruff check src/ tests/ scripts/
+
+      - name: Format check
+        run: uv run ruff format --check src/ tests/ scripts/
+
+      - name: Type check
+        run: uv run mypy src/ scripts/
+
+      - name: Security scan
+        run: |
+          uv run bandit -r src/ -x tests
+          uv run pip-audit
+
+      - name: Pre-commit checks
+        run: uv run pre-commit run --all-files
+
+      - name: Unit tests with coverage
+        run: |
+          uv run coverage erase
+          uv run coverage run -m pytest tests/ -k "not slow" -v
+
+      - name: Smoke pipeline
+        run: uv run coverage run --append scripts/reproduce.py --smoke
+
+      - name: Coverage gate
+        run: uv run coverage report --fail-under=80
+
+      - name: Verify artifacts
+        run: |
+          ls -la reports/smoke/
+          test -f reports/smoke/metrics/metrics.json || { echo "Missing metrics.json"; exit 1; }
+          test -f reports/smoke/tables/results.csv || { echo "Missing results.csv"; exit 1; }
+          test -f reports/smoke/figures/ndcg_comparison.png || { echo "Missing ndcg_comparison.png"; exit 1; }
+          test -f reports/smoke/figures/latency_comparison.png || { echo "Missing latency_comparison.png"; exit 1; }
+          test -f reports/smoke/final_report.md || { echo "Missing final_report.md"; exit 1; }
+          echo "All artifacts verified."
